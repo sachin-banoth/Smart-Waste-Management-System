@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit New Request - Smart Waste Management</title>
+   
+<style>
+    /* General Page Styles */
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #1e71ff, #1e71ff);
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        box-sizing: border-box;
+    }
+    
+    /* Container Styles */
+    .request-container {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        padding: 25px 30px;
+        width: 95%;
+        max-width: 600px;
+        animation: fadeIn 0.6s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .request-container h1 {
+        text-align: center;
+        font-size: 26px;
+        color: #000000;
+        margin-bottom: 15px;
+    }
+    
+    .request-container p {
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 20px;
+        color: #666;
+    }
+    
+    /* Form Styles */
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    label {
+        font-weight: bold;
+        font-size: 14px;
+        color: #000000;
+    }
+    
+    input, textarea, select {
+        font-size: 14px;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #f9f9f9;
+        transition: all 0.3s ease;
+    }
+    
+    input:focus, textarea:focus, select:focus {
+        border-color: #000000;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        outline: none;
+    }
+    
+    textarea {
+        resize: vertical;
+    }
+    
+    /* File Input Styling */
+    input[type="file"] {
+        padding: 5px;
+        background: #f0f0f0;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+    
+    /* Submit Button */
+    .submit-button {
+        padding: 15px;
+        font-size: 16px;
+        background: #0921f6;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+    
+    .submit-button:hover {
+        background: #1e40ec;
+        transform: translateY(-2px);
+    }
+    
+    .submit-button:active {
+        transform: translateY(1px);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .request-container {
+            padding: 20px;
+        }
+    
+        h1 {
+            font-size: 22px;
+        }
+    
+        input, textarea {
+            font-size: 13px;
+        }
+    
+        .submit-button {
+            font-size: 14px;
+            padding: 12px;
+        }
+    }
+    
+</style>
+
+</head>
+<body>
+    <div class="request-container">
+        <h1>Submit a New Overflowing Bin Report</h1>
+        <p>Provide details and upload an image of the overflowing bin to notify the admin.</p>
+
+        <!-- Request Form -->
+        <form id="overflow-bin-form">
+            <!-- User Details -->
+            <div class="form-group">
+                <label for="user-name">Your Name</label>
+                <input type="text" id="user-name" name="user-name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user-email">Your Email</label>
+                <input type="email" id="user-email" name="user-email" placeholder="Enter your email" required>
+            </div>
+
+            <!-- Location Details -->
+            <div class="form-group">
+                <label for="bin-location">Bin Location</label>
+                <textarea id="bin-location" name="bin-location" placeholder="Enter the location of the overflowing bin" rows="4" required></textarea>
+            </div>
+
+            <!-- Upload Image -->
+            <div class="form-group">
+                <label for="bin-image">Upload Image of Overflowing Bin</label>
+                <input type="file" id="bin-image" name="bin-image" accept="image/*" required>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="button" class="submit-button" onclick="submitOverflowingBinRequest()">Submit Request</button>
+        </form>
+    </div>
+
+    <script>
+        // Function to handle form submission
+        function submitOverflowingBinRequest() {
+            const userName = document.getElementById('user-name').value;
+            const userEmail = document.getElementById('user-email').value;
+            const binLocation = document.getElementById('bin-location').value;
+            const binImage = document.getElementById('bin-image').files[0];
+
+            // Create a new overflowing bin request object
+            const overflowingRequest = {
+                name: userName,
+                email: userEmail,
+                location: binLocation,
+                image: binImage ? URL.createObjectURL(binImage) : null,
+                reportedTime: new Date().toLocaleString()
+            };
+
+            // Get existing overflowing bin requests from localStorage (or initialize an empty array)
+            let overflowingBins = JSON.parse(localStorage.getItem('overflowingBins')) || [];
+
+            // Add the new overflowing bin request to the array
+            overflowingBins.push(overflowingRequest);
+
+            // Save the updated array back to localStorage
+            localStorage.setItem('overflowingBins', JSON.stringify(overflowingBins));
+
+            // Clear the form fields
+            document.getElementById('overflow-bin-form').reset();
+
+            // Show a success message
+            alert('Overflowing bin request submitted successfully!');
+        }
+    </script>
+</body>
+</html>

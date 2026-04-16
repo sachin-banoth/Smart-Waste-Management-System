@@ -1,0 +1,124 @@
+/* General Reset */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* Header */
+.dashboard-container h1 {
+    color: #2c3e50;
+    font-size: 2.4em;
+    text-align: center;
+}
+
+.dashboard-container p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Section Headings */
+section h2 {
+    color: #34495e;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #16a085;
+    display: inline-block;
+}
+
+/* Statistics Section */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: #16a085;
+    color: #fff;
+    width: 250px;
+    padding: 15px;
+    margin: 10px;
+    text-align: center;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card h3 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 1.2em;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Request Status */
+.request-status {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.request-status span {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* Waste Guide */
+.waste-guide ul {
+    list-style: square;
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.waste-guide li {
+    margin: 8px 0;
+}
+
+/* Call-to-Action Button */
+.cta-button {
+    display: block;
+    text-align: center;
+    background: #2980b9;
+    color: #fff;
+    padding: 10px 20px;
+    margin: 20px auto;
+    width: 200px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.2em;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.cta-button:hover {
+    background: #3498db;
+    transform: translateY(-3px);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+    background: #2c3e50;
+    color: #fff;
+    border-radius: 8px;
+}

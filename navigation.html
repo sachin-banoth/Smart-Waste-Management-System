@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Smart Waste Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #007BFF, #0056b3);
+            color: #fff;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        /* Button Container Styles */
+        .button-container {
+            text-align: center;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            margin: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            color: #007BFF;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn i {
+            margin-right: 10px;
+            font-size: 22px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+            background-color: #007BFF;
+            color: #fff;
+        }
+
+        .btn-link {
+            text-decoration: none;
+        }
+
+        /* Footer Styles */
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            text-align: center;
+            padding: 10px 0;
+            font-size: 14px;
+            color: #ddd;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        footer a {
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Floating animation for buttons */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .btn {
+            animation: float 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Header -->
+    <h1>Welcome to the Smart Waste Management System</h1>
+    <p>Take action and make an impact! Select an option to start.</p>
+
+    <!-- Button Container -->
+    <div class="button-container">
+        <a id="user-login-btn" class="btn-link">
+            <button class="btn">
+                <i class="fa-solid fa-user"></i> User Login
+            </button>
+        </a>
+        <a id="admin-login-btn" class="btn-link">
+            <button class="btn">
+                <i class="fa-solid fa-user-shield"></i> Admin Login
+            </button>
+        </a>
+        <a href="oflbin.html" class="btn-link">
+            <button class="btn">
+                 Overflowing Bin
+            </button>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2024 Smart Waste Management System. All rights reserved. | 
+        <a href="contact.html">Contact Us</a> | 
+        <a href="about.html">About Us</a>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

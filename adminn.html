@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Garbage Collection Requests</title>
+    <link rel="stylesheet" href="adminnn.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <center><h1>Garbage Collection Requests</h1></center>
+        
+        <!-- Table for displaying requests -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Type of Waste</th>
+                    <th>Request Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="requests-table-body">
+                <!-- Requests will be dynamically added here -->
+            </tbody>
+        </table>
+
+        <!-- Overflowing Dustbins Section -->
+        <h2>Overflowing Dustbins</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Location</th>
+                    <th>Image</th>
+                    <th>Time Reported</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="overflowing-bins-table-body">
+                <!-- Overflowing bins will be dynamically added here -->
+            </tbody>
+        </table>
+    </div>
+
+    
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 Smart Waste Management System. All rights reserved. | 
+        <a href="contact.html">Contact Us</a> | 
+        <a href="about.html">About Us</a>
+    </footer>
+
+    <script>
+        // Function to delete a garbage collection request
+        function deleteRequest(id) {
+            let requests = JSON.parse(localStorage.getItem('requests')) || [];
+            requests = requests.filter(request => request.id !== id);
+            localStorage.setItem('requests', JSON.stringify(requests));
+            loadRequests();
+        }
+
+        // Function to dynamically load requests from localStorage
+        function loadRequests() {
+            const requests = JSON.parse(localStorage.getItem('requests')) || [];
+            const tableBody = document.getElementById('requests-table-body');
+            tableBody.innerHTML = ''; // Clear previous rows
+
+            requests.forEach((request, index) => {
+                const row = document.createElement('tr');
+                row.id = `request-${request.id}`;
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${request.name}</td>
+                    <td>${request.address}</td>
+                    <td>${request.wasteType}</td>
+                    <td>${request.date} ${request.time}</td>
+                    <td><span class="status pending" id="status-${request.id}">${request.status}</span></td>
+                    <td>
+                        <button class="accept" onclick="acceptRequest(${request.id})">Accept</button>
+                        <button class="reject" onclick="rejectRequest(${request.id})">Reject</button>
+                        <button class="delete" onclick="deleteRequest(${request.id})"><img src="delete-icon.png" alt="Delete" width="20"></button>
+                        <button class="map" onclick="showMap(${request.location.lat}, ${request.location.lng})">
+                            <img src="map-icon.png" alt="Map" width="20">
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Function to accept a request
+        function acceptRequest(id) {
+            updateRequestStatus(id, 'Accepted');
+        }
+
+        // Function to reject a request
+        function rejectRequest(id) {
+            updateRequestStatus(id, 'Rejected');
+        }
+
+        // Function to update the status of a request
+        function updateRequestStatus(id, status) {
+            const requests = JSON.parse(localStorage.getItem('requests')) || [];
+            const request = requests.find(request => request.id === id);
+            if (request) {
+                request.status = status;
+                localStorage.setItem('requests', JSON.stringify(requests));
+                document.getElementById(`status-${id}`).innerText = status;
+                document.getElementById(`status-${id}`).className = `status ${status.toLowerCase()}`;
+            }
+        }
+
+        // Function to show the map for the given location
+        function showMap(lat, lng) {
+            let mapModal = document.getElementById('map-modal');
+            if (!mapModal) {
+                mapModal = document.createElement('div');
+                mapModal.id = 'map-modal';
+                mapModal.style.position = 'fixed';
+                mapModal.style.top = '50%';
+                mapModal.style.left = '50%';
+                mapModal.style.transform = 'translate(-50%, -50%)';
+                mapModal.style.width = '80%';
+                mapModal.style.height = '60%';
+                mapModal.style.backgroundColor = '#fff';
+                mapModal.style.border = '1px solid #ccc';
+                mapModal.style.zIndex = '1000';
+                mapModal.style.padding = '10px';
+                mapModal.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+                mapModal.innerHTML = `
+                    <div id="map" style="width: 100%; height: 90%;"></div>
+                    <button onclick="closeMap()" style="margin-top: 10px; padding: 5px 10px; background: #d9534f; color: white; border: none; cursor: pointer;">Close</button>
+                `;
+                document.body.appendChild(mapModal);
+            }
+
+            const map = L.map('map').setView([lat, lng], 14);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors',
+            }).addTo(map);
+
+            L.marker([lat, lng]).addTo(map).bindPopup('Pinned Location').openPopup();
+        }
+
+        // Function to close the map modal
+        function closeMap() {
+            const mapModal = document.getElementById('map-modal');
+            if (mapModal) {
+                document.body.removeChild(mapModal);
+            }
+        }
+
+        // Function to load overflowing bins (optional based on existing implementation)
+        function loadOverflowingBins() {
+            const overflowingBins = JSON.parse(localStorage.getItem('overflowingBins')) || [];
+            const overflowingBinsTableBody = document.getElementById('overflowing-bins-table-body');
+            overflowingBinsTableBody.innerHTML = '';
+
+            overflowingBins.forEach((bin, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${bin.location}</td>
+                    <td><img src="${bin.image}" alt="Overflowing Bin Image" width="100"></td>
+                    <td>${bin.reportedTime}</td>
+                    <td>
+                        <button onclick="resolveOverflowingBin(${index})">Resolve</button>
+                        <a href="https://www.google.com/maps?q=${encodeURIComponent(bin.location)}" target="_blank">
+                            <button class="map">View Map</button>
+                        </a>
+                    </td>
+                `;
+                overflowingBinsTableBody.appendChild(row);
+            });
+        }
+
+        // Function to resolve an overflowing bin
+        function resolveOverflowingBin(index) {
+            const overflowingBins = JSON.parse(localStorage.getItem('overflowingBins')) || [];
+            overflowingBins.splice(index, 1);
+            localStorage.setItem('overflowingBins', JSON.stringify(overflowingBins));
+            loadOverflowingBins();
+        }
+
+        // Load requests and overflowing bins on page load
+        window.onload = () => {
+            loadRequests();
+            loadOverflowingBins();
+        };
+    </script>
+</body>
+</html>

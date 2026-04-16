@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit New Request - Smart Waste Management</title>
+    <link rel="stylesheet" href="subreq.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+
+    <style>
+        #map {
+            height: 300px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="request-container">
+        <h1>Submit a New Waste Collection Request</h1>
+        <p>Fill in the details below to schedule a new waste collection.</p>
+
+        <!-- Map for location pinning -->
+        <div id="map"></div>
+
+        <!-- Request Form -->
+        <form id="request-form">
+            <!-- User Details -->
+            <div class="form-group">
+                <label for="user-name">Your Name</label>
+                <input type="text" id="user-name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user-email">Your Email</label>
+                <input type="email" id="user-email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user-phone">Your Phone Number</label>
+                <input type="tel" id="user-phone" placeholder="Enter your phone number" required>
+            </div>
+
+            <!-- Address Details -->
+            <div class="form-group">
+                <label for="pickup-address">Pickup Address</label>
+                <textarea id="pickup-address" placeholder="Enter the pickup address" rows="4" required></textarea>
+            </div>
+
+            <!-- Waste Details -->
+            <div class="form-group">
+                <label for="waste-type">Type of Waste</label>
+                <select id="waste-type" required>
+                    <option value="">-- Select Waste Type --</option>
+                    <option value="organic">Organic Waste</option>
+                    <option value="recyclable">Recyclable Waste</option>
+                    <option value="hazardous">Hazardous Waste</option>
+                    <option value="others">Others</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="waste-description">Description</label>
+                <textarea id="waste-description" placeholder="Describe the waste (e.g., quantity, special instructions)" rows="4" required></textarea>
+            </div>
+
+            <!-- Date & Time -->
+            <div class="form-group">
+                <label for="pickup-date">Preferred Pickup Date</label>
+                <input type="date" id="pickup-date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pickup-time">Preferred Pickup Time</label>
+                <input type="time" id="pickup-time" required>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="button" id="submit-request" class="submit-button">Submit Request</button>
+        </form>
+    </div>
+
+    <script>
+        // Initialize the map
+        var map = L.map('map').setView([17.3850, 78.4867], 13); // Default view: Hyderabad
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        var userMarker = null;
+        var pinnedLocation = {};
+
+        // Allow user to pin their location by clicking on the map
+        map.on('click', function (e) {
+            if (userMarker) {
+                map.removeLayer(userMarker);
+            }
+            userMarker = L.marker(e.latlng).addTo(map).bindPopup('Your Pinned Location').openPopup();
+            pinnedLocation.lat = e.latlng.lat;
+            pinnedLocation.lng = e.latlng.lng;
+        });
+
+        document.getElementById('submit-request').addEventListener('click', function () {
+            if (!pinnedLocation.lat || !pinnedLocation.lng) {
+                alert("Please pin your location on the map.");
+                return;
+            }
+
+            // Collect form data
+            const request = {
+                id: Date.now(),
+                name: document.getElementById('user-name').value,
+                email: document.getElementById('user-email').value,
+                phone: document.getElementById('user-phone').value,
+                address: document.getElementById('pickup-address').value,
+                wasteType: document.getElementById('waste-type').value,
+                description: document.getElementById('waste-description').value,
+                date: document.getElementById('pickup-date').value,
+                time: document.getElementById('pickup-time').value,
+                location: pinnedLocation,
+                status: "Pending",
+            };
+
+            // Save the request in localStorage
+            const requests = JSON.parse(localStorage.getItem('requests')) || [];
+            requests.push(request);
+            localStorage.setItem('requests', JSON.stringify(requests));
+
+            // Redirect to admin dashboard
+            window.location.href = "admin.html";
+        });
+    </script>
+</body>
+</html>

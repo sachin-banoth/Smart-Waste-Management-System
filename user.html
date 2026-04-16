@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Smart Waste Management</title>
+    <link rel="stylesheet" href="user.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Welcome......</h1>
+        <p>Your personal waste management overview</p>
+
+        <!-- Waste Management Statistics -->
+        <section class="stats-section">
+            <h2>Your Impact</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Requests</h3>
+                    <p>5 collections made</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Waste Reduced</h3>
+                    <p>50kg this month</p>
+                </div>
+              
+              
+                <div class="stat-card">
+                    <h3>Next Collection</h3>
+                    <p>Scheduled: 30th Mar, 10:00 AM</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Request Status -->
+        <section class="request-status">
+            <h2>Track Your Request</h2>
+            <p>Status: <span id="request-status">On the Way</span></p>
+        </section>
+
+        <!-- Waste Segregation Guide -->
+        <section class="waste-guide">
+            <h2>Waste Segregation Tips</h2>
+            <ul>
+                <li>Separate organic waste and recyclables.</li>
+                <li>Dispose of hazardous waste properly.</li>
+            </ul>
+        </section>
+
+        <a href="submitreq.html" class="cta-button">Submit New Request</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Smart Waste Management System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Track the real-time request status
+        const requestStatus = document.getElementById('request-status');
+        // You can integrate real-time data fetching from a backend service here.
+        requestStatus.innerText = "On the Way"; // Example real-time update
+    </script>
+</body>
+</html>
